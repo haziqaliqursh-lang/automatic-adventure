@@ -127,7 +127,7 @@ test('auto report-ready: baseline first, then only new, ack stops repeats', asyn
   const r = (await call('GET', '/api/wa/pending', { headers: H })).body.items;
   assert.equal(r.length, 1);
   assert.deepEqual(r[0].slugs, ['blood_sugar']);
-  assert.equal(r[0].text, 'Dear Ali,\n\nYour Blood Sugar is ready. Check the link below:\nhttps://portal.example\n\nYour ID: 1208001\nPassword: Ab-1234\n\nThank you for choosing us.');
+  assert.equal(r[0].text, 'Assalam o Alaikum Ali,\n\nAap ka Blood Sugar tayyar hai. Neeche diye gaye link par check karein:\nhttps://portal.example\n\nAap ki ID: 1208001\nPassword: Ab-1234\n\nHumein chunne ka shukriya.');
   assert.equal((await call('POST', '/api/wa/ack', { headers: H, body: { id: '1208001', slugs: ['blood_sugar'] } })).status, 200);
   assert.deepEqual((await call('GET', '/api/wa/pending', { headers: H })).body.items, []);
 });
@@ -138,7 +138,7 @@ test('auto welcome: new slip gets a message once, balance hides password', async
   rtdb.put('patients/1208011', JSON.stringify({ id: '1208011', name: 'Due', mobile: '03222222222', portalPassword: 'Qq-2222', balance: 500, tests: [] }));
   const items = (await call('GET', '/api/wa/pending', { headers: H })).body.items.filter(i => i.kind === 'welcome');
   const z = items.find(i => i.id === '1208010'), d = items.find(i => i.id === '1208011');
-  assert.ok(z.text.includes('Your password: Qq-1111') && z.text.includes('1-2 days'));
+  assert.ok(z.text.includes('Aap ka password: Qq-1111') && z.text.includes('1-2 din'));
   assert.ok(!d.text.includes('Qq-2222'));
   for (const i of items) await call('POST', '/api/wa/ack', { headers: H, body: { id: i.id, kind: 'welcome' } });
   assert.equal((await call('GET', '/api/wa/pending', { headers: H })).body.items.filter(i => i.kind === 'welcome').length, 0);
