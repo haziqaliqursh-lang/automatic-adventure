@@ -1,0 +1,8 @@
+{
+  "name": "ah-lab-backend",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test --test-force-exit test/api.test.js" },
+  "dependencies": { "google-auth-library": "^10.4.0" }
+}
